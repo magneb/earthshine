@@ -3,13 +3,19 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import os
-from app.web.mock_data import generate_mock_data
+
 
 app = FastAPI(title="Earthshine Dashboard")
 
 # Setup Templates
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
+
+from app.db import Database
+import os
+
+# Database connection for the web app
+DB_URL = os.getenv("DATABASE_URL", "postgresql://earthshine:password@db:5432/earthshine")
 
 @app.get("/", response_class=HTMLResponse)
 async def dashboard(request: Request):
@@ -18,5 +24,32 @@ async def dashboard(request: Request):
 
 @app.get("/api/energy")
 async def get_energy_data():
-    """Returns mock energy data for the graph."""
-    return generate_mock_data(years=5)
+    """Returns real energy data from the database."""
+    db = Database(DB_URL)
+    await db.connect()
+    try:
+        # Query for daily average energy
+        # We want to aggregate by day if there are multiple images per day?
+        # Or just return all data points?
+        # Let's return all points for now, sorted by date.
+        query = """
+            SELECT date, absorbed_energy, albedo 
+            FROM images 
+            WHERE absorbed_energy IS NOT NULL 
+            ORDER BY timestamp ASC
+        """
+        rows = await db.pool.fetch(query)
+        
+        data = []
+        for row in rows:
+            data.append({
+                "date": row['date'].strftime("%Y-%m-%d %H:%M:%S"), # Use timestamp for precision?
+                # Actually the graph expects "date" label.
+                # If we have multiple per day, maybe we should use timestamp.
+                # Let's use timestamp for the x-axis label.
+                "absorbed_energy": row['absorbed_energy'],
+                "albedo": row['albedo']
+            })
+        return data
+    finally:
+        await db.close()

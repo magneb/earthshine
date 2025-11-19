@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earthshine Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            /* Slate 900 */
+            color: #e2e8f0;
+            /* Slate 200 */
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-8">
+
+    <div class="max-w-7xl mx-auto space-y-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center">
+            <div>
+                <h1
+                    class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                    Earthshine 🌍✨
+                </h1>
+                <p class="text-slate-400 mt-2">L1 Lagrange Point Energy Monitor</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="glass-panel px-6 py-3 text-center">
+                    <div class="text-sm text-slate-400">Current Albedo</div>
+                    <div class="text-2xl font-mono text-emerald-400">0.298</div>
+                </div>
+                <div class="glass-panel px-6 py-3 text-center">
+                    <div class="text-sm text-slate-400">Absorbed Energy</div>
+                    <div class="text-2xl font-mono text-blue-400">122.4 PW</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Chart -->
+        <div class="glass-panel p-6 h-[600px]">
+            <canvas id="energyChart"></canvas>
+        </div>
+
+        <div class="text-center text-slate-500 text-sm">
+            <p>Tip: Scroll to zoom, drag to pan. Double-click to reset.</p>
+        </div>
+    </div>
+
+    <script>
+        async function loadData() {
+            const response = await fetch('/api/energy');
+            const rawData = await response.json();
+
+            const labels = rawData.map(d => d.date);
+            const energyData = rawData.map(d => d.absorbed_energy);
+
+            const ctx = document.getElementById('energyChart').getContext('2d');
+
+            // Gradient for the line
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(56, 189, 248, 0.5)'); // Light Blue
+            gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Absorbed Energy (Petawatts)',
+                        data: energyData,
+                        borderColor: '#38bdf8',
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        pointRadius: 0, // Hide points for cleaner look
+                        pointHoverRadius: 4,
+                        fill: true,
+                        tension: 0.4 // Smooth curves
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: '#e2e8f0',
+                            bodyColor: '#38bdf8',
+                            borderColor: 'rgba(255,255,255,0.1)',
+                            borderWidth: 1
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true,
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'x',
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'x',
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Petawatts (PW)',
+                                color: '#64748b'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Double click to reset zoom
+            document.getElementById('energyChart').ondblclick = function () {
+                chart.resetZoom();
+            };
+        }
+
+        loadData();
+    </script>
+</body>
+
+</html>

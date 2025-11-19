@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: earthshine
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: earthshine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U earthshine" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    command: uvicorn app.web.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://earthshine:password@db:5432/earthshine
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: .
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    environment:
+      DATABASE_URL: postgresql://earthshine:password@db:5432/earthshine
+      NASA_API_KEY: ${NASA_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: tail -f /dev/null # Keep alive for manual execution via docker exec
+
+volumes:
+  postgres_data:

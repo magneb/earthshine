@@ -42,3 +42,5 @@ data/images/
 *.log
 .DS_Store
 docs/*.pdf
+*.h5
+*.png

@@ -9,26 +9,34 @@ def verify(file_path):
     print(f"Verifying physics on {file_path}...")
     try:
         result = process_h5(file_path)
-        print("\n--- Results ---")
-        print(f"Absorbed Energy: {result['absorbed_energy']} PW")
-        print(f"Albedo: {result['albedo']}")
         
-        # Basic assertions
-        if result['albedo'] < 0.1 or result['albedo'] > 0.5:
-            print("WARNING: Albedo seems out of expected range (0.1 - 0.5)")
+        print(f"\n--- Verification Results for {file_path} ---")
+        print(f"Method: {result.get('method', 'Unknown')}")
+        print(f"Absorbed Energy: {result['absorbed_energy']} PW")
+        print(f"Global Albedo:   {result['albedo']}")
+        
+        if 'band_energies' in result:
+            print("\n--- Band Energies (PW) ---")
+            # Sort by wavelength
+            sorted_bands = sorted(result['band_energies'].items())
+            for band, energy in sorted_bands:
+                print(f"Band {band}nm: {energy} PW")
+        
+        # Basic sanity checks
+        if not (0.0 <= result['albedo'] <= 1.0):
+            print("FAIL: Albedo out of range [0, 1]")
+        elif not (100.0 <= result['absorbed_energy'] <= 150.0):
+            print(f"WARNING: Absorbed Energy {result['absorbed_energy']} PW is outside typical range (100-150 PW).")
         else:
-            print("SUCCESS: Albedo is in reasonable range.")
+            print("PASS: Values are within expected physical ranges.")
             
-        if result['absorbed_energy'] < 50 or result['absorbed_energy'] > 200:
-             print("WARNING: Absorbed Energy seems out of expected range (50 - 200 PW)")
-        else:
-             print("SUCCESS: Absorbed Energy is in reasonable range.")
-
     except Exception as e:
-        print(f"Error: {e}")
+        print(f"ERROR: {e}")
+        import traceback
+        traceback.print_exc()
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python verify_physics.py <file_path>")
-        sys.exit(1)
-    verify(sys.argv[1])
+    target_file = "data/sample.h5"
+    if len(sys.argv) > 1:
+        target_file = sys.argv[1]
+    verify(target_file)

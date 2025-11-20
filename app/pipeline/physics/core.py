@@ -61,6 +61,14 @@ def process_h5(file_path: str) -> dict:
             
             sun_zenith = f[geo_path][:]
             sun_zenith = np.nan_to_num(sun_zenith, nan=90.0, posinf=90.0, neginf=90.0)
+
+            # Read Mask
+            mask_path = f'{band_name}/Geolocation/Earth/Mask'
+            if mask_path in f:
+                mask = f[mask_path][:]
+            else:
+                logger.warning(f"Mask not found at {mask_path}, assuming all valid.")
+                mask = np.ones_like(sun_zenith)
             
             # 4. Calculate Albedo
             albedo_map = counts_to_albedo(image_data)
@@ -69,7 +77,9 @@ def process_h5(file_path: str) -> dict:
             # We need to weight the albedo by the incident solar energy per pixel.
             # Incident ~ cos(Zenith)
             zenith_rad = np.radians(sun_zenith)
-            illuminated_mask = (sun_zenith < 90.0)
+            
+            # Valid pixels: Mask == 1 AND SunZenith < 90
+            illuminated_mask = (sun_zenith < 90.0) & (mask == 1)
             
             incident_weight = np.zeros_like(sun_zenith)
             incident_weight[illuminated_mask] = np.cos(zenith_rad[illuminated_mask])

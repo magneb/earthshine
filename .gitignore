@@ -41,3 +41,4 @@ venv.bak/
 data/images/
 *.log
 .DS_Store
+docs/*.pdf

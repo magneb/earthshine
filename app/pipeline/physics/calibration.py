@@ -8,7 +8,8 @@ logger = logging.getLogger(__name__)
 
 # Calibration Factor for Green Band (551nm)
 # Empirically tuned to yield mean Earth albedo ~0.30
-K_FACTOR_551NM = 1.0e-5
+# Updated based on DSCOVR_EPIC_Calibration_Factors_V03.pdf
+K_FACTOR_551NM = 6.66e-6
 
 def counts_to_albedo(image_data: np.ndarray, k_factor: float = K_FACTOR_551NM) -> np.ndarray:
     """

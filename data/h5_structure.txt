@@ -1,0 +1,689 @@
+Inspecting data/sample.h5...
+Band443nm
+Band443nm/Geolocation
+  Attributes: ['field_of_view_darkspace', 'field_of_view_earth', 'field_of_view_lunar']
+    field_of_view_darkspace: [0]
+    field_of_view_earth: [1]
+    field_of_view_lunar: [0]
+Band443nm/Geolocation/Earth
+  Attributes: ['apparent_sidereal_time', 'attitude_quaternion_0', 'attitude_quaternion_1', 'attitude_quaternion_2', 'attitude_quaternion_3', 'bottom_latitude', 'bottom_longitude', 'centroid_center_height', 'centroid_center_latitude', 'centroid_center_longitude', 'centroid_equatorial_pixel_size', 'centroid_polar_pixel_size', 'centroid_x_pixel_offset', 'centroid_y_pixel_offset', 'corrected_rotation_x', 'corrected_rotation_y', 'corrected_rotation_z', 'dscovr_apparent_declination', 'dscovr_apparent_right_ascension', 'dscovr_declination', 'dscovr_ephemeris_x_position', 'dscovr_ephemeris_x_velocity', 'dscovr_ephemeris_y_position', 'dscovr_ephemeris_y_velocity', 'dscovr_ephemeris_z_position', 'dscovr_ephemeris_z_velocity', 'dscovr_precession_ecliptic', 'dscovr_precession_equatorial', 'dscovr_right_ascension', 'earth_north_direction', 'east_longitude', 'ecliptic_obliquity', 'image_band', 'left_latitude', 'left_longitude', 'lunar_ephemeris_x_position', 'lunar_ephemeris_x_velocity', 'lunar_ephemeris_y_position', 'lunar_ephemeris_y_velocity', 'lunar_ephemeris_z_position', 'lunar_ephemeris_z_velocity', 'north_latitude', 'nutation_longitude', 'nutation_obliquity', 'solar_apparent_declination', 'solar_apparent_right_ascension', 'solar_declination', 'solar_ephemeris_x_position', 'solar_ephemeris_x_velocity', 'solar_ephemeris_y_position', 'solar_ephemeris_y_velocity', 'solar_ephemeris_z_position', 'solar_ephemeris_z_velocity', 'solar_precession_ecliptic', 'solar_precession_equatorial', 'solar_right_ascension', 'south_latitude', 'startracker_rotation_x', 'startracker_rotation_y', 'startracker_rotation_z', 'subpixel_x_adjustment', 'subpixel_y_adjustment', 'top_latitude', 'top_longitude', 'west_longitude']
+    apparent_sidereal_time: [9.19712518]
+    attitude_quaternion_0: [0.84732]
+    attitude_quaternion_1: [-0.47532]
+    attitude_quaternion_2: [-0.20594]
+    attitude_quaternion_3: [0.1171]
+    bottom_latitude: [-76.3030451]
+    bottom_longitude: [-24.18390447]
+    centroid_center_height: [0.]
+    centroid_center_latitude: [13.57910156]
+    centroid_center_longitude: [-19.86328125]
+    centroid_equatorial_pixel_size: [1664.73875479]
+    centroid_polar_pixel_size: [1659.15720094]
+    centroid_x_pixel_offset: [1024.]
+    centroid_y_pixel_offset: [1024.]
+    corrected_rotation_x: [13.68224396]
+    corrected_rotation_y: [19.11725195]
+    corrected_rotation_z: [155.81197591]
+    dscovr_apparent_declination: [13.68224396]
+    dscovr_apparent_right_ascension: [7.92299904]
+    dscovr_declination: [13.74801186]
+    dscovr_ephemeris_x_position: [-671280.27499999]
+    dscovr_ephemeris_x_velocity: [-0.33717999]
+    dscovr_ephemeris_y_position: [1237046.38711914]
+    dscovr_ephemeris_y_velocity: [-0.13591]
+    dscovr_ephemeris_z_position: [344347.79904801]
+    dscovr_ephemeris_z_velocity: [-0.04934]
+    dscovr_precession_ecliptic: [-0.06819545]
+    dscovr_precession_equatorial: [0.02384293]
+    dscovr_right_ascension: [7.89909103]
+    earth_north_direction: [155.81289559]
+    east_longitude: [179.60744757]
+    ecliptic_obliquity: [23.43597035]
+    image_band: [6]
+    left_latitude: [2.08939986]
+    left_longitude: [-109.89923651]
+    lunar_ephemeris_x_position: [371014.04869424]
+    lunar_ephemeris_x_velocity: [0.13142008]
+    lunar_ephemeris_y_position: [-53706.34860035]
+    lunar_ephemeris_y_velocity: [0.91076729]
+    lunar_ephemeris_z_position: [-22199.55804344]
+    lunar_ephemeris_z_velocity: [0.49606764]
+    north_latitude: [89.93588858]
+    nutation_longitude: [0.00097615]
+    nutation_obliquity: [0.00242756]
+    solar_apparent_declination: [21.42287828]
+    solar_apparent_right_ascension: [7.67839377]
+    solar_declination: [21.48050102]
+    solar_ephemeris_x_position: [-59340568.81011672]
+    solar_ephemeris_x_velocity: [-26.94111833]
+    solar_ephemeris_y_position: [1.28441852e+08]
+    solar_ephemeris_y_velocity: [-10.55482285]
+    solar_ephemeris_z_position: [55677653.9450696]
+    solar_ephemeris_z_velocity: [-4.5739331]
+    solar_precession_ecliptic: [-7.80068462]
+    solar_precession_equatorial: [0.02518894]
+    solar_right_ascension: [7.65313975]
+    south_latitude: [-76.35498047]
+    startracker_rotation_x: [13.68224396]
+    startracker_rotation_y: [19.11725195]
+    startracker_rotation_z: [156.14010091]
+    subpixel_x_adjustment: [0.]
+    subpixel_y_adjustment: [0.]
+    top_latitude: [76.56058175]
+    top_longitude: [171.83663504]
+    west_longitude: [-179.07830489]
+Band443nm/Geolocation/Earth/Latitude
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Geolocation/Earth/Longitude
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Geolocation/Earth/Mask
+  Shape: (2048, 2048)
+  Type: uint8
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [2.]
+    units: b'binary'
+Band443nm/Geolocation/Earth/SunAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Geolocation/Earth/SunAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Geolocation/Earth/ViewAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Geolocation/Earth/ViewAngleRefraction
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Geolocation/Earth/ViewAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band443nm/Image
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'ccd_above_0_temperature', 'ccd_below_0_temperature', 'ccd_read_mode', 'centroid_center_latitude', 'centroid_center_longitude', 'cordsys', 'exposure_actual', 'exposure_commanded', 'filter_wheel_1_location', 'filter_wheel_2_location', 'focus_location', 'level_0_file', 'long_name', 'maximum_value', 'mean_pixel_value', 'minimum_value', 'percent_bad_pixels', 'skewness', 'standard_deviation', 'time', 'time_start_milliseconds', 'time_start_seconds', 'units']
+    _FillValue: [inf]
+    ccd_above_0_temperature: [-16.53951]
+    ccd_below_0_temperature: [-18.99267]
+    ccd_read_mode: [51]
+    centroid_center_latitude: [13.601074]
+    centroid_center_longitude: [-19.138184]
+    cordsys: b'geolocated'
+    exposure_actual: [28.184]
+    exposure_commanded: [28.]
+    filter_wheel_1_location: [5]
+    filter_wheel_2_location: [6]
+    focus_location: [86]
+    level_0_file: b'v1013001_20251961337'
+    long_name: b'443nm'
+    maximum_value: [126915.18]
+    mean_pixel_value: [15181.645]
+    minimum_value: [-1006.3087]
+    percent_bad_pixels: [0.]
+    skewness: [2.093881]
+    standard_deviation: [7250.4814]
+    time: b'2025-07-15 13:37:11'
+    time_start_milliseconds: [901]
+    time_start_seconds: [1803303431]
+    units: b'counts/second'
+Band443nm/PixelType
+  Shape: (8192, 8192)
+  Type: uint8
+Band551nm
+Band551nm/Geolocation
+  Attributes: ['field_of_view_darkspace', 'field_of_view_earth', 'field_of_view_lunar']
+    field_of_view_darkspace: [0]
+    field_of_view_earth: [1]
+    field_of_view_lunar: [0]
+Band551nm/Geolocation/Earth
+  Attributes: ['apparent_sidereal_time', 'attitude_quaternion_0', 'attitude_quaternion_1', 'attitude_quaternion_2', 'attitude_quaternion_3', 'bottom_latitude', 'bottom_longitude', 'centroid_center_height', 'centroid_center_latitude', 'centroid_center_longitude', 'centroid_equatorial_pixel_size', 'centroid_polar_pixel_size', 'centroid_x_pixel_offset', 'centroid_y_pixel_offset', 'corrected_rotation_x', 'corrected_rotation_y', 'corrected_rotation_z', 'dscovr_apparent_declination', 'dscovr_apparent_right_ascension', 'dscovr_declination', 'dscovr_ephemeris_x_position', 'dscovr_ephemeris_x_velocity', 'dscovr_ephemeris_y_position', 'dscovr_ephemeris_y_velocity', 'dscovr_ephemeris_z_position', 'dscovr_ephemeris_z_velocity', 'dscovr_precession_ecliptic', 'dscovr_precession_equatorial', 'dscovr_right_ascension', 'earth_north_direction', 'east_longitude', 'ecliptic_obliquity', 'image_band', 'left_latitude', 'left_longitude', 'lunar_ephemeris_x_position', 'lunar_ephemeris_x_velocity', 'lunar_ephemeris_y_position', 'lunar_ephemeris_y_velocity', 'lunar_ephemeris_z_position', 'lunar_ephemeris_z_velocity', 'north_latitude', 'nutation_longitude', 'nutation_obliquity', 'solar_apparent_declination', 'solar_apparent_right_ascension', 'solar_declination', 'solar_ephemeris_x_position', 'solar_ephemeris_x_velocity', 'solar_ephemeris_y_position', 'solar_ephemeris_y_velocity', 'solar_ephemeris_z_position', 'solar_ephemeris_z_velocity', 'solar_precession_ecliptic', 'solar_precession_equatorial', 'solar_right_ascension', 'south_latitude', 'startracker_rotation_x', 'startracker_rotation_y', 'startracker_rotation_z', 'subpixel_x_adjustment', 'subpixel_y_adjustment', 'top_latitude', 'top_longitude', 'west_longitude']
+    apparent_sidereal_time: [9.24754061]
+    attitude_quaternion_0: [0.84732]
+    attitude_quaternion_1: [-0.47532]
+    attitude_quaternion_2: [-0.20594]
+    attitude_quaternion_3: [0.1171]
+    bottom_latitude: [-76.3030451]
+    bottom_longitude: [-24.18390447]
+    centroid_center_height: [0.]
+    centroid_center_latitude: [13.57910156]
+    centroid_center_longitude: [-19.86328125]
+    centroid_equatorial_pixel_size: [1664.73875479]
+    centroid_polar_pixel_size: [1659.15720094]
+    centroid_x_pixel_offset: [1024.]
+    centroid_y_pixel_offset: [1024.]
+    corrected_rotation_x: [13.68182538]
+    corrected_rotation_y: [19.87082348]
+    corrected_rotation_z: [155.81289559]
+    dscovr_apparent_declination: [13.68182538]
+    dscovr_apparent_right_ascension: [7.92317637]
+    dscovr_declination: [13.74759906]
+    dscovr_ephemeris_x_position: [-671341.29599224]
+    dscovr_ephemeris_x_velocity: [-0.33717999]
+    dscovr_ephemeris_y_position: [1237021.75000063]
+    dscovr_ephemeris_y_velocity: [-0.13591]
+    dscovr_ephemeris_z_position: [344338.87500023]
+    dscovr_ephemeris_z_velocity: [-0.04934]
+    dscovr_precession_ecliptic: [-0.06820126]
+    dscovr_precession_equatorial: [0.02384282]
+    dscovr_right_ascension: [7.89926847]
+    earth_north_direction: [155.81289559]
+    east_longitude: [179.60744757]
+    ecliptic_obliquity: [23.43597035]
+    image_band: [6]
+    left_latitude: [2.08939986]
+    left_longitude: [-109.89923651]
+    lunar_ephemeris_x_position: [371014.04869424]
+    lunar_ephemeris_x_velocity: [0.13142008]
+    lunar_ephemeris_y_position: [-53706.34860035]
+    lunar_ephemeris_y_velocity: [0.91076729]
+    lunar_ephemeris_z_position: [-22199.55804344]
+    lunar_ephemeris_z_velocity: [0.49606764]
+    north_latitude: [89.93588858]
+    nutation_longitude: [0.00097611]
+    nutation_obliquity: [0.00242757]
+    solar_apparent_declination: [21.42254074]
+    solar_apparent_right_ascension: [7.6785348]
+    solar_declination: [21.48016824]
+    solar_ephemeris_x_position: [-59345447.1998743]
+    solar_ephemeris_x_velocity: [-26.94111833]
+    solar_ephemeris_y_position: [1.28439946e+08]
+    solar_ephemeris_y_velocity: [-10.55482285]
+    solar_ephemeris_z_position: [55676829.05789003]
+    solar_ephemeris_z_velocity: [-4.5739331]
+    solar_precession_ecliptic: [-7.80077044]
+    solar_precession_equatorial: [0.02518883]
+    solar_right_ascension: [7.6532809]
+    south_latitude: [-76.35498047]
+    startracker_rotation_x: [13.68182538]
+    startracker_rotation_y: [19.87082348]
+    startracker_rotation_z: [156.14102059]
+    subpixel_x_adjustment: [-0.5]
+    subpixel_y_adjustment: [-0.2]
+    top_latitude: [76.56058175]
+    top_longitude: [171.83663504]
+    west_longitude: [-179.07830489]
+Band551nm/Geolocation/Earth/SunAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band551nm/Geolocation/Earth/SunAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band551nm/Geolocation/Earth/ViewAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band551nm/Geolocation/Earth/ViewAngleRefraction
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band551nm/Geolocation/Earth/ViewAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band551nm/Image
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'ccd_above_0_temperature', 'ccd_below_0_temperature', 'ccd_read_mode', 'centroid_center_latitude', 'centroid_center_longitude', 'cordsys', 'exposure_actual', 'exposure_commanded', 'filter_wheel_1_location', 'filter_wheel_2_location', 'focus_location', 'level_0_file', 'long_name', 'maximum_value', 'mean_pixel_value', 'minimum_value', 'percent_bad_pixels', 'skewness', 'standard_deviation', 'time', 'time_start_milliseconds', 'time_start_seconds', 'units']
+    _FillValue: [inf]
+    ccd_above_0_temperature: [-16.53951]
+    ccd_below_0_temperature: [-18.99267]
+    ccd_read_mode: [51]
+    centroid_center_latitude: [13.579102]
+    centroid_center_longitude: [-19.863281]
+    cordsys: b'geolocated'
+    exposure_actual: [22.176]
+    exposure_commanded: [22.]
+    filter_wheel_1_location: [6]
+    filter_wheel_2_location: [1]
+    focus_location: [86]
+    level_0_file: b'b1013002_20251961340'
+    long_name: b'551nm'
+    maximum_value: [149629.72]
+    mean_pixel_value: [14769.791]
+    minimum_value: [0.]
+    percent_bad_pixels: [0.]
+    skewness: [1.74462]
+    standard_deviation: [8465.907]
+    time: b'2025-07-15 13:40:12'
+    time_start_milliseconds: [943]
+    time_start_seconds: [1803303612]
+    units: b'counts/second'
+Band551nm/PixelType
+  Shape: (8192, 8192)
+  Type: uint8
+Band680nm
+Band680nm/Geolocation
+  Attributes: ['field_of_view_darkspace', 'field_of_view_earth', 'field_of_view_lunar']
+    field_of_view_darkspace: [0]
+    field_of_view_earth: [1]
+    field_of_view_lunar: [0]
+Band680nm/Geolocation/Earth
+  Attributes: ['apparent_sidereal_time', 'attitude_quaternion_0', 'attitude_quaternion_1', 'attitude_quaternion_2', 'attitude_quaternion_3', 'bottom_latitude', 'bottom_longitude', 'centroid_center_height', 'centroid_center_latitude', 'centroid_center_longitude', 'centroid_equatorial_pixel_size', 'centroid_polar_pixel_size', 'centroid_x_pixel_offset', 'centroid_y_pixel_offset', 'corrected_rotation_x', 'corrected_rotation_y', 'corrected_rotation_z', 'dscovr_apparent_declination', 'dscovr_apparent_right_ascension', 'dscovr_declination', 'dscovr_ephemeris_x_position', 'dscovr_ephemeris_x_velocity', 'dscovr_ephemeris_y_position', 'dscovr_ephemeris_y_velocity', 'dscovr_ephemeris_z_position', 'dscovr_ephemeris_z_velocity', 'dscovr_precession_ecliptic', 'dscovr_precession_equatorial', 'dscovr_right_ascension', 'earth_north_direction', 'east_longitude', 'ecliptic_obliquity', 'image_band', 'left_latitude', 'left_longitude', 'lunar_ephemeris_x_position', 'lunar_ephemeris_x_velocity', 'lunar_ephemeris_y_position', 'lunar_ephemeris_y_velocity', 'lunar_ephemeris_z_position', 'lunar_ephemeris_z_velocity', 'north_latitude', 'nutation_longitude', 'nutation_obliquity', 'solar_apparent_declination', 'solar_apparent_right_ascension', 'solar_declination', 'solar_ephemeris_x_position', 'solar_ephemeris_x_velocity', 'solar_ephemeris_y_position', 'solar_ephemeris_y_velocity', 'solar_ephemeris_z_position', 'solar_ephemeris_z_velocity', 'solar_precession_ecliptic', 'solar_precession_equatorial', 'solar_right_ascension', 'south_latitude', 'startracker_rotation_x', 'startracker_rotation_y', 'startracker_rotation_z', 'subpixel_x_adjustment', 'subpixel_y_adjustment', 'top_latitude', 'top_longitude', 'west_longitude']
+    apparent_sidereal_time: [9.26258169]
+    attitude_quaternion_0: [0.84732]
+    attitude_quaternion_1: [-0.47532]
+    attitude_quaternion_2: [-0.20594]
+    attitude_quaternion_3: [0.1171]
+    bottom_latitude: [-76.3030451]
+    bottom_longitude: [-24.18390447]
+    centroid_center_height: [0.]
+    centroid_center_latitude: [13.57910156]
+    centroid_center_longitude: [-19.86328125]
+    centroid_equatorial_pixel_size: [1664.73875479]
+    centroid_polar_pixel_size: [1659.15720094]
+    centroid_x_pixel_offset: [1024.]
+    centroid_y_pixel_offset: [1024.]
+    corrected_rotation_x: [13.68169971]
+    corrected_rotation_y: [20.09564564]
+    corrected_rotation_z: [155.80865665]
+    dscovr_apparent_declination: [13.68169971]
+    dscovr_apparent_right_ascension: [7.92322928]
+    dscovr_declination: [13.74747512]
+    dscovr_ephemeris_x_position: [-671359.52499932]
+    dscovr_ephemeris_x_velocity: [-0.33717999]
+    dscovr_ephemeris_y_position: [1237014.43750027]
+    dscovr_ephemeris_y_velocity: [-0.13591]
+    dscovr_ephemeris_z_position: [344336.2031251]
+    dscovr_ephemeris_z_velocity: [-0.04934]
+    dscovr_precession_ecliptic: [-0.06820299]
+    dscovr_precession_equatorial: [0.02384279]
+    dscovr_right_ascension: [7.89932142]
+    earth_north_direction: [155.81289559]
+    east_longitude: [179.60744757]
+    ecliptic_obliquity: [23.43597035]
+    image_band: [6]
+    left_latitude: [2.08939986]
+    left_longitude: [-109.89923651]
+    lunar_ephemeris_x_position: [371014.04869424]
+    lunar_ephemeris_x_velocity: [0.13142008]
+    lunar_ephemeris_y_position: [-53706.34860035]
+    lunar_ephemeris_y_velocity: [0.91076729]
+    lunar_ephemeris_z_position: [-22199.55804344]
+    lunar_ephemeris_z_velocity: [0.49606764]
+    north_latitude: [89.93588858]
+    nutation_longitude: [0.00097609]
+    nutation_obliquity: [0.00242758]
+    solar_apparent_declination: [21.42243927]
+    solar_apparent_right_ascension: [7.67857685]
+    solar_declination: [21.48006819]
+    solar_ephemeris_x_position: [-59346901.59994582]
+    solar_ephemeris_x_velocity: [-26.94111833]
+    solar_ephemeris_y_position: [1.28439376e+08]
+    solar_ephemeris_y_velocity: [-10.55482285]
+    solar_ephemeris_z_position: [55676580.40000925]
+    solar_ephemeris_z_velocity: [-4.5739331]
+    solar_precession_ecliptic: [-7.80079606]
+    solar_precession_equatorial: [0.02518879]
+    solar_right_ascension: [7.65332299]
+    south_latitude: [-76.35498047]
+    startracker_rotation_x: [13.68169971]
+    startracker_rotation_y: [20.09564564]
+    startracker_rotation_z: [156.13678165]
+    subpixel_x_adjustment: [-1.2]
+    subpixel_y_adjustment: [-0.5]
+    top_latitude: [76.56058175]
+    top_longitude: [171.83663504]
+    west_longitude: [-179.07830489]
+Band680nm/Geolocation/Earth/SunAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band680nm/Geolocation/Earth/SunAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band680nm/Geolocation/Earth/ViewAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band680nm/Geolocation/Earth/ViewAngleRefraction
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band680nm/Geolocation/Earth/ViewAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band680nm/Image
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'ccd_above_0_temperature', 'ccd_below_0_temperature', 'ccd_read_mode', 'centroid_center_latitude', 'centroid_center_longitude', 'cordsys', 'exposure_actual', 'exposure_commanded', 'filter_wheel_1_location', 'filter_wheel_2_location', 'focus_location', 'level_0_file', 'long_name', 'maximum_value', 'mean_pixel_value', 'minimum_value', 'percent_bad_pixels', 'skewness', 'standard_deviation', 'time', 'time_start_milliseconds', 'time_start_seconds', 'units']
+    _FillValue: [inf]
+    ccd_above_0_temperature: [-16.01453]
+    ccd_below_0_temperature: [-19.55557]
+    ccd_read_mode: [51]
+    centroid_center_latitude: [13.615723]
+    centroid_center_longitude: [-20.090332]
+    cordsys: b'geolocated'
+    exposure_actual: [32.16]
+    exposure_commanded: [32.]
+    filter_wheel_1_location: [6]
+    filter_wheel_2_location: [3]
+    focus_location: [86]
+    level_0_file: b'r1013002_20251961341'
+    long_name: b'680nm'
+    maximum_value: [105204.74]
+    mean_pixel_value: [10529.748]
+    minimum_value: [0.]
+    percent_bad_pixels: [0.]
+    skewness: [1.5851092]
+    standard_deviation: [6642.9165]
+    time: b'2025-07-15 13:41:06'
+    time_start_milliseconds: [489]
+    time_start_seconds: [1803303666]
+    units: b'counts/second'
+Band680nm/PixelType
+  Shape: (8192, 8192)
+  Type: uint8
+Band688nm
+Band688nm/Geolocation
+  Attributes: ['field_of_view_darkspace', 'field_of_view_earth', 'field_of_view_lunar']
+    field_of_view_darkspace: [0]
+    field_of_view_earth: [1]
+    field_of_view_lunar: [0]
+Band688nm/Geolocation/Earth
+  Attributes: ['apparent_sidereal_time', 'attitude_quaternion_0', 'attitude_quaternion_1', 'attitude_quaternion_2', 'attitude_quaternion_3', 'bottom_latitude', 'bottom_longitude', 'centroid_center_height', 'centroid_center_latitude', 'centroid_center_longitude', 'centroid_equatorial_pixel_size', 'centroid_polar_pixel_size', 'centroid_x_pixel_offset', 'centroid_y_pixel_offset', 'corrected_rotation_x', 'corrected_rotation_y', 'corrected_rotation_z', 'dscovr_apparent_declination', 'dscovr_apparent_right_ascension', 'dscovr_declination', 'dscovr_ephemeris_x_position', 'dscovr_ephemeris_x_velocity', 'dscovr_ephemeris_y_position', 'dscovr_ephemeris_y_velocity', 'dscovr_ephemeris_z_position', 'dscovr_ephemeris_z_velocity', 'dscovr_precession_ecliptic', 'dscovr_precession_equatorial', 'dscovr_right_ascension', 'earth_north_direction', 'east_longitude', 'ecliptic_obliquity', 'image_band', 'left_latitude', 'left_longitude', 'lunar_ephemeris_x_position', 'lunar_ephemeris_x_velocity', 'lunar_ephemeris_y_position', 'lunar_ephemeris_y_velocity', 'lunar_ephemeris_z_position', 'lunar_ephemeris_z_velocity', 'north_latitude', 'nutation_longitude', 'nutation_obliquity', 'solar_apparent_declination', 'solar_apparent_right_ascension', 'solar_declination', 'solar_ephemeris_x_position', 'solar_ephemeris_x_velocity', 'solar_ephemeris_y_position', 'solar_ephemeris_y_velocity', 'solar_ephemeris_z_position', 'solar_ephemeris_z_velocity', 'solar_precession_ecliptic', 'solar_precession_equatorial', 'solar_right_ascension', 'south_latitude', 'startracker_rotation_x', 'startracker_rotation_y', 'startracker_rotation_z', 'subpixel_x_adjustment', 'subpixel_y_adjustment', 'top_latitude', 'top_longitude', 'west_longitude']
+    apparent_sidereal_time: [9.25506115]
+    attitude_quaternion_0: [0.84732]
+    attitude_quaternion_1: [-0.47532]
+    attitude_quaternion_2: [-0.20594]
+    attitude_quaternion_3: [0.1171]
+    bottom_latitude: [-76.3030451]
+    bottom_longitude: [-24.18390447]
+    centroid_center_height: [0.]
+    centroid_center_latitude: [13.57910156]
+    centroid_center_longitude: [-19.86328125]
+    centroid_equatorial_pixel_size: [1664.73875479]
+    centroid_polar_pixel_size: [1659.15720094]
+    centroid_x_pixel_offset: [1024.]
+    centroid_y_pixel_offset: [1024.]
+    corrected_rotation_x: [13.68176255]
+    corrected_rotation_y: [19.98323406]
+    corrected_rotation_z: [155.82744593]
+    dscovr_apparent_declination: [13.68176255]
+    dscovr_apparent_right_ascension: [7.92320283]
+    dscovr_declination: [13.7475371]
+    dscovr_ephemeris_x_position: [-671350.41000842]
+    dscovr_ephemeris_x_velocity: [-0.33717999]
+    dscovr_ephemeris_y_position: [1237018.09374978]
+    dscovr_ephemeris_y_velocity: [-0.13591]
+    dscovr_ephemeris_z_position: [344337.53906242]
+    dscovr_ephemeris_z_velocity: [-0.04934]
+    dscovr_precession_ecliptic: [-0.06820213]
+    dscovr_precession_equatorial: [0.02384281]
+    dscovr_right_ascension: [7.89929495]
+    earth_north_direction: [155.81289559]
+    east_longitude: [179.60744757]
+    ecliptic_obliquity: [23.43597035]
+    image_band: [6]
+    left_latitude: [2.08939986]
+    left_longitude: [-109.89923651]
+    lunar_ephemeris_x_position: [371014.04869424]
+    lunar_ephemeris_x_velocity: [0.13142008]
+    lunar_ephemeris_y_position: [-53706.34860035]
+    lunar_ephemeris_y_velocity: [0.91076729]
+    lunar_ephemeris_z_position: [-22199.55804344]
+    lunar_ephemeris_z_velocity: [0.49606764]
+    north_latitude: [89.93588858]
+    nutation_longitude: [0.0009761]
+    nutation_obliquity: [0.00242758]
+    solar_apparent_declination: [21.42248992]
+    solar_apparent_right_ascension: [7.67855582]
+    solar_declination: [21.48011813]
+    solar_ephemeris_x_position: [-59346174.4000434]
+    solar_ephemeris_x_velocity: [-26.94111833]
+    solar_ephemeris_y_position: [1.28439662e+08]
+    solar_ephemeris_y_velocity: [-10.55482285]
+    solar_ephemeris_z_position: [55676704.76040497]
+    solar_ephemeris_z_velocity: [-4.5739331]
+    solar_precession_ecliptic: [-7.80078316]
+    solar_precession_equatorial: [0.02518881]
+    solar_right_ascension: [7.65330193]
+    south_latitude: [-76.35498047]
+    startracker_rotation_x: [13.68176255]
+    startracker_rotation_y: [19.98323406]
+    startracker_rotation_z: [156.13994593]
+    subpixel_x_adjustment: [-0.5]
+    subpixel_y_adjustment: [-0.2]
+    top_latitude: [76.56058175]
+    top_longitude: [171.83663504]
+    west_longitude: [-179.07830489]
+Band688nm/Geolocation/Earth/SunAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band688nm/Geolocation/Earth/SunAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band688nm/Geolocation/Earth/ViewAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band688nm/Geolocation/Earth/ViewAngleRefraction
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band688nm/Geolocation/Earth/ViewAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band688nm/Image
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'ccd_above_0_temperature', 'ccd_below_0_temperature', 'ccd_read_mode', 'centroid_center_latitude', 'centroid_center_longitude', 'cordsys', 'exposure_actual', 'exposure_commanded', 'filter_wheel_1_location', 'filter_wheel_2_location', 'focus_location', 'level_0_file', 'long_name', 'maximum_value', 'mean_pixel_value', 'minimum_value', 'percent_bad_pixels', 'skewness', 'standard_deviation', 'time', 'time_start_milliseconds', 'time_start_seconds', 'units']
+    _FillValue: [inf]
+    ccd_above_0_temperature: [-16.53951]
+    ccd_below_0_temperature: [-19.55557]
+    ccd_read_mode: [51]
+    centroid_center_latitude: [13.623047]
+    centroid_center_longitude: [-19.973145]
+    cordsys: b'geolocated'
+    exposure_actual: [75.008]
+    exposure_commanded: [75.]
+    filter_wheel_1_location: [6]
+    filter_wheel_2_location: [2]
+    focus_location: [86]
+    level_0_file: b'g1013002_20251961340'
+    long_name: b'688nm'
+    maximum_value: [41467.953]
+    mean_pixel_value: [3043.4539]
+    minimum_value: [0.]
+    percent_bad_pixels: [0.]
+    skewness: [1.4504824]
+    standard_deviation: [2098.2356]
+    time: b'2025-07-15 13:40:39'
+    time_start_milliseconds: [958]
+    time_start_seconds: [1803303639]
+    units: b'counts/second'
+Band688nm/PixelType
+  Shape: (8192, 8192)
+  Type: uint8
+Band764nm
+Band764nm/Geolocation
+  Attributes: ['field_of_view_darkspace', 'field_of_view_earth', 'field_of_view_lunar']
+    field_of_view_darkspace: [0]
+    field_of_view_earth: [1]
+    field_of_view_lunar: [0]
+Band764nm/Geolocation/Earth
+  Attributes: ['apparent_sidereal_time', 'attitude_quaternion_0', 'attitude_quaternion_1', 'attitude_quaternion_2', 'attitude_quaternion_3', 'bottom_latitude', 'bottom_longitude', 'centroid_center_height', 'centroid_center_latitude', 'centroid_center_longitude', 'centroid_equatorial_pixel_size', 'centroid_polar_pixel_size', 'centroid_x_pixel_offset', 'centroid_y_pixel_offset', 'corrected_rotation_x', 'corrected_rotation_y', 'corrected_rotation_z', 'dscovr_apparent_declination', 'dscovr_apparent_right_ascension', 'dscovr_declination', 'dscovr_ephemeris_x_position', 'dscovr_ephemeris_x_velocity', 'dscovr_ephemeris_y_position', 'dscovr_ephemeris_y_velocity', 'dscovr_ephemeris_z_position', 'dscovr_ephemeris_z_velocity', 'dscovr_precession_ecliptic', 'dscovr_precession_equatorial', 'dscovr_right_ascension', 'earth_north_direction', 'east_longitude', 'ecliptic_obliquity', 'image_band', 'left_latitude', 'left_longitude', 'lunar_ephemeris_x_position', 'lunar_ephemeris_x_velocity', 'lunar_ephemeris_y_position', 'lunar_ephemeris_y_velocity', 'lunar_ephemeris_z_position', 'lunar_ephemeris_z_velocity', 'north_latitude', 'nutation_longitude', 'nutation_obliquity', 'solar_apparent_declination', 'solar_apparent_right_ascension', 'solar_declination', 'solar_ephemeris_x_position', 'solar_ephemeris_x_velocity', 'solar_ephemeris_y_position', 'solar_ephemeris_y_velocity', 'solar_ephemeris_z_position', 'solar_ephemeris_z_velocity', 'solar_precession_ecliptic', 'solar_precession_equatorial', 'solar_right_ascension', 'south_latitude', 'startracker_rotation_x', 'startracker_rotation_y', 'startracker_rotation_z', 'subpixel_x_adjustment', 'subpixel_y_adjustment', 'top_latitude', 'top_longitude', 'west_longitude']
+    apparent_sidereal_time: [9.27010221]
+    attitude_quaternion_0: [0.84732]
+    attitude_quaternion_1: [-0.47532]
+    attitude_quaternion_2: [-0.20594]
+    attitude_quaternion_3: [0.1171]
+    bottom_latitude: [-76.3030451]
+    bottom_longitude: [-24.18390447]
+    centroid_center_height: [0.]
+    centroid_center_latitude: [13.57910156]
+    centroid_center_longitude: [-19.86328125]
+    centroid_equatorial_pixel_size: [1664.73875479]
+    centroid_polar_pixel_size: [1659.15720094]
+    centroid_x_pixel_offset: [1024.]
+    centroid_y_pixel_offset: [1024.]
+    corrected_rotation_x: [13.68163688]
+    corrected_rotation_y: [20.20805722]
+    corrected_rotation_z: [155.84307405]
+    dscovr_apparent_declination: [13.68163688]
+    dscovr_apparent_right_ascension: [7.92325574]
+    dscovr_declination: [13.74741316]
+    dscovr_ephemeris_x_position: [-671368.63750136]
+    dscovr_ephemeris_x_velocity: [-0.33717999]
+    dscovr_ephemeris_y_position: [1237010.78124946]
+    dscovr_ephemeris_y_velocity: [-0.13591]
+    dscovr_ephemeris_z_position: [344334.8671873]
+    dscovr_ephemeris_z_velocity: [-0.04934]
+    dscovr_precession_ecliptic: [-0.06820386]
+    dscovr_precession_equatorial: [0.02384277]
+    dscovr_right_ascension: [7.89934789]
+    earth_north_direction: [155.81289559]
+    east_longitude: [179.60744757]
+    ecliptic_obliquity: [23.43597035]
+    image_band: [6]
+    left_latitude: [2.08939986]
+    left_longitude: [-109.89923651]
+    lunar_ephemeris_x_position: [371014.04869424]
+    lunar_ephemeris_x_velocity: [0.13142008]
+    lunar_ephemeris_y_position: [-53706.34860035]
+    lunar_ephemeris_y_velocity: [0.91076729]
+    lunar_ephemeris_z_position: [-22199.55804344]
+    lunar_ephemeris_z_velocity: [0.49606764]
+    north_latitude: [89.93588858]
+    nutation_longitude: [0.00097609]
+    nutation_obliquity: [0.00242758]
+    solar_apparent_declination: [21.42238891]
+    solar_apparent_right_ascension: [7.67859791]
+    solar_declination: [21.48001854]
+    solar_ephemeris_x_position: [-59347628.80010836]
+    solar_ephemeris_x_velocity: [-26.94111833]
+    solar_ephemeris_y_position: [1.28439089e+08]
+    solar_ephemeris_y_velocity: [-10.55482285]
+    solar_ephemeris_z_position: [55676456.1999815]
+    solar_ephemeris_z_velocity: [-4.5739331]
+    solar_precession_ecliptic: [-7.80080924]
+    solar_precession_equatorial: [0.02518878]
+    solar_right_ascension: [7.65334406]
+    south_latitude: [-76.35498047]
+    startracker_rotation_x: [13.68163688]
+    startracker_rotation_y: [20.20805722]
+    startracker_rotation_z: [156.13994905]
+    subpixel_x_adjustment: [-0.5]
+    subpixel_y_adjustment: [0.3]
+    top_latitude: [76.56058175]
+    top_longitude: [171.83663504]
+    west_longitude: [-179.07830489]
+Band764nm/Geolocation/Earth/SunAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band764nm/Geolocation/Earth/SunAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band764nm/Geolocation/Earth/ViewAngleAzimuth
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band764nm/Geolocation/Earth/ViewAngleRefraction
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band764nm/Geolocation/Earth/ViewAngleZenith
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'units']
+    _FillValue: [inf]
+    units: b'degrees'
+Band764nm/Image
+  Shape: (2048, 2048)
+  Type: float32
+  Attributes: ['_FillValue', 'ccd_above_0_temperature', 'ccd_below_0_temperature', 'ccd_read_mode', 'centroid_center_latitude', 'centroid_center_longitude', 'cordsys', 'exposure_actual', 'exposure_commanded', 'filter_wheel_1_location', 'filter_wheel_2_location', 'focus_location', 'level_0_file', 'long_name', 'maximum_value', 'mean_pixel_value', 'minimum_value', 'percent_bad_pixels', 'skewness', 'standard_deviation', 'time', 'time_start_milliseconds', 'time_start_seconds', 'units']
+    _FillValue: [inf]
+    ccd_above_0_temperature: [-16.01453]
+    ccd_below_0_temperature: [-19.55557]
+    ccd_read_mode: [51]
+    centroid_center_latitude: [13.64502]
+    centroid_center_longitude: [-20.214844]
+    cordsys: b'geolocated'
+    exposure_actual: [101.616]
+    exposure_commanded: [101.]
+    filter_wheel_1_location: [6]
+    filter_wheel_2_location: [4]
+    focus_location: [86]
+    level_0_file: b'i1013002_20251961341'
+    long_name: b'764nm'
+    maximum_value: [30060.682]
+    mean_pixel_value: [1743.5349]
+    minimum_value: [0.]
+    percent_bad_pixels: [0.]
+    skewness: [1.3155361]
+    standard_deviation: [1325.3417]
+    time: b'2025-07-15 13:41:33'
+    time_start_milliseconds: [765]
+    time_start_seconds: [1803303693]
+    units: b'counts/second'
+Band764nm/PixelType
+  Shape: (8192, 8192)
+  Type: uint8

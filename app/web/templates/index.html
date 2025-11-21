@@ -7,6 +7,8 @@
     <title>Earthshine Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
     <style>
@@ -66,8 +68,11 @@
             const response = await fetch('/api/energy');
             const rawData = await response.json();
 
-            const labels = rawData.map(d => d.date);
-            const energyData = rawData.map(d => d.absorbed_energy);
+            // Map data for Chart.js (x: date, y: value)
+            const energyData = rawData.map(d => ({
+                x: d.date,
+                y: d.absorbed_energy
+            }));
 
             const ctx = document.getElementById('energyChart').getContext('2d');
 
@@ -79,7 +84,6 @@
             const chart = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: labels,
                     datasets: [{
                         label: 'Absorbed Energy (Petawatts)',
                         data: energyData,
@@ -128,6 +132,13 @@
                     },
                     scales: {
                         x: {
+                            type: 'time',
+                            time: {
+                                unit: 'hour',
+                                displayFormats: {
+                                    hour: 'MMM d, HH:mm'
+                                }
+                            },
                             grid: {
                                 color: 'rgba(255, 255, 255, 0.05)'
                             },

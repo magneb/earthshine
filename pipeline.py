@@ -31,31 +31,25 @@ async def main():
     try:
         await db.connect()
         
-        # 1. Fetch images for specific date (Adjacent to 2025-07-15)
-        # We have 2025-07-15 data. Let's try to get more from that day or the next.
-        target_date = "2025-07-15" 
-        logger.info(f"Fetching metadata for date: {target_date}")
+        # 1. Fetch images for 2025-07-14 to fill the gap
+        target_dates = ["2025-07-14"]
+        images = []
         
-        # Fetch images for that date
-        # Note: get_recent_images in client.py is hardcoded to get recent.
-        # We should use the client's internal method or add a new one.
-        # But client.py has `response = await self.client.get(f"{self.base_url}/date/{most_recent_date}")`
-        # We can replicate that here or modify client.
-        # Let's use the client directly if possible or add a method.
-        # Client has `get_recent_images`. Let's add `get_images_by_date` to client.py first?
-        # Or just hack it here using the client instance if exposed?
-        # Client instance `client.client` is exposed.
+        for target_date in target_dates:
+            logger.info(f"Fetching metadata for date: {target_date}")
+            try:
+                response = await client.client.get(f"{client.base_url}/date/{target_date}")
+                if response.status_code == 200:
+                    daily_images = response.json()
+                    logger.info(f"Found {len(daily_images)} images for {target_date}")
+                    images.extend(daily_images)
+                else:
+                    logger.warning(f"Could not fetch images for {target_date}: {response.status_code}")
+            except Exception as e:
+                logger.error(f"Error fetching metadata for {target_date}: {e}")
         
-        response = await client.client.get(f"{client.base_url}/date/{target_date}")
-        response.raise_for_status()
-        all_images = response.json()
+        logger.info(f"Total images to process: {len(images)}")
         
-        # Filter for images we don't have? Or just process all and let DB handle duplicates?
-        # The user wants "10 more".
-        # Let's take the first 15 images from that day (we have 5).
-        images = all_images[:15] 
-        
-        logger.info(f"Found {len(all_images)} images for {target_date}. Processing first {len(images)}.")
         # 2. Process each image
         for img in images:
             identifier = img['image'] # e.g., epic_1b_20250715134039

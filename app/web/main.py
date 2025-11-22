@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import os
+import json
 
 
 app = FastAPI(title="Earthshine Dashboard")
@@ -33,7 +34,7 @@ async def get_energy_data():
         # Or just return all data points?
         # Let's return all points for now, sorted by date.
         query = """
-            SELECT timestamp, absorbed_energy, albedo 
+            SELECT timestamp, absorbed_energy, albedo, centroid_coordinates, dscovr_j2000_position, sun_j2000_position, attitude_quaternions
             FROM images 
             WHERE absorbed_energy IS NOT NULL 
             ORDER BY timestamp ASC
@@ -48,7 +49,11 @@ async def get_energy_data():
                 # If we have multiple per day, maybe we should use timestamp.
                 # Let's use timestamp for the x-axis label.
                 "absorbed_energy": row['absorbed_energy'],
-                "albedo": row['albedo']
+                "albedo": row['albedo'],
+                "centroid_coordinates": json.loads(row['centroid_coordinates']) if row['centroid_coordinates'] else None,
+                "dscovr_j2000_position": json.loads(row['dscovr_j2000_position']) if row['dscovr_j2000_position'] else None,
+                "sun_j2000_position": json.loads(row['sun_j2000_position']) if row['sun_j2000_position'] else None,
+                "attitude_quaternions": json.loads(row['attitude_quaternions']) if row['attitude_quaternions'] else None
             })
         return data
     finally:

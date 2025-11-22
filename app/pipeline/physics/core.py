@@ -197,11 +197,60 @@ def process_h5(file_path: str) -> dict:
         
         final_absorbed_energy_pw = intercepted_power_pw * (1.0 - global_avg_albedo)
 
+        # Extract Orientation and Ephemeris Data (using Band551nm as reference)
+        orientation_data = {}
+        ref_band = 'Band551nm'
+        geo_group = f'{ref_band}/Geolocation/Earth'
+        
+        if ref_band in f and 'Geolocation/Earth' in f[ref_band]:
+            attrs = f[geo_group].attrs
+            
+            # Centroid Coordinates
+            if 'centroid_center_latitude' in attrs and 'centroid_center_longitude' in attrs:
+                orientation_data['centroid_coordinates'] = {
+                    'lat': float(attrs['centroid_center_latitude'][0]),
+                    'lon': float(attrs['centroid_center_longitude'][0])
+                }
+            
+            # DSCOVR Position
+            if 'dscovr_ephemeris_x_position' in attrs:
+                orientation_data['dscovr_j2000_position'] = {
+                    'x': float(attrs['dscovr_ephemeris_x_position'][0]),
+                    'y': float(attrs['dscovr_ephemeris_y_position'][0]),
+                    'z': float(attrs['dscovr_ephemeris_z_position'][0])
+                }
+                
+            # Lunar Position
+            if 'lunar_ephemeris_x_position' in attrs:
+                orientation_data['lunar_j2000_position'] = {
+                    'x': float(attrs['lunar_ephemeris_x_position'][0]),
+                    'y': float(attrs['lunar_ephemeris_y_position'][0]),
+                    'z': float(attrs['lunar_ephemeris_z_position'][0])
+                }
+                
+            # Solar Position
+            if 'solar_ephemeris_x_position' in attrs:
+                orientation_data['sun_j2000_position'] = {
+                    'x': float(attrs['solar_ephemeris_x_position'][0]),
+                    'y': float(attrs['solar_ephemeris_y_position'][0]),
+                    'z': float(attrs['solar_ephemeris_z_position'][0])
+                }
+                
+            # Attitude Quaternions
+            if 'attitude_quaternion_0' in attrs:
+                orientation_data['attitude_quaternions'] = {
+                    'q0': float(attrs['attitude_quaternion_0'][0]),
+                    'q1': float(attrs['attitude_quaternion_1'][0]),
+                    'q2': float(attrs['attitude_quaternion_2'][0]),
+                    'q3': float(attrs['attitude_quaternion_3'][0])
+                }
+
         return {
             "absorbed_energy": round(final_absorbed_energy_pw, 3),
             "albedo": round(global_avg_albedo, 4),
             "band_energies": band_energies,
-            "method": "Multi-Band Broadband Estimate"
+            "method": "Multi-Band Broadband Estimate",
+            **orientation_data
         }
             
     except Exception as e:

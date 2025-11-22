@@ -11,6 +11,8 @@
         src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson@3"></script>
     <style>
         body {
             background-color: #0f172a;
@@ -25,6 +27,29 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 1rem;
+        }
+
+        /* Tooltip Styles */
+        .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .has-tooltip:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
         }
     </style>
 </head>
@@ -41,21 +66,86 @@
                 </h1>
                 <p class="text-slate-400 mt-2">L1 Lagrange Point Energy Monitor</p>
             </div>
-            <div class="flex gap-4">
-                <div class="glass-panel px-6 py-3 text-center">
-                    <div class="text-sm text-slate-400">Current Albedo</div>
-                    <div class="text-2xl font-mono text-emerald-400">0.298</div>
-                </div>
-                <div class="glass-panel px-6 py-3 text-center">
-                    <div class="text-sm text-slate-400">Absorbed Energy</div>
-                    <div class="text-2xl font-mono text-blue-400">122.4 PW</div>
-                </div>
-            </div>
         </header>
 
-        <!-- Main Chart -->
-        <div class="glass-panel p-6 h-[600px]">
+        <!-- Main Chart (Shorter Height) -->
+        <div class="glass-panel p-6 h-[300px]">
             <canvas id="energyChart"></canvas>
+        </div>
+
+        <!-- Bottom Section: Info & Globe -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Left Column: Info Section -->
+            <div class="glass-panel p-8 flex flex-col justify-center space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-100 mb-2">Observation Details</h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        You are viewing real-time Earth energy data derived from the DSCOVR spacecraft at the L1
+                        Lagrange point.
+                        The globe on the right visualizes the Earth's orientation relative to the spacecraft at the time
+                        of observation.
+                    </p>
+                </div>
+
+                <!-- Equations Section -->
+                <div class="space-y-4">
+                    <!-- Main Equation -->
+                    <div class="relative has-tooltip inline-block cursor-help w-full">
+                        <div
+                            class="font-mono text-lg bg-slate-800/50 p-3 rounded border border-slate-700 text-emerald-400 hover:border-blue-400 transition-colors text-center">
+                            P<sub>abs</sub> = P<sub>in</sub> × (1 - A)
+                        </div>
+                        <div class="tooltip text-sm text-slate-300 w-64">
+                            <div class="font-bold text-slate-100 mb-2 border-b border-slate-600 pb-1">Variables</div>
+                            <ul class="space-y-2 text-xs">
+                                <li><span class="text-emerald-400 font-mono">P<sub>abs</sub></span>: Absorbed Power</li>
+                                <li><span class="text-blue-400 font-mono">P<sub>in</sub></span>: Intercepted Solar Power
+                                </li>
+                                <li><span class="text-purple-400 font-mono">A</span>: Planetary Albedo</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Intercepted Power Equation -->
+                    <div class="relative has-tooltip inline-block cursor-help w-full">
+                        <div
+                            class="font-mono text-sm bg-slate-800/30 p-3 rounded border border-slate-700/50 text-blue-300 hover:border-blue-400 transition-colors text-center">
+                            P<sub>in</sub> = S(d) × πR<sub>earth</sub>²
+                        </div>
+                        <div class="tooltip text-sm text-slate-300 w-64">
+                            <div class="font-bold text-slate-100 mb-2 border-b border-slate-600 pb-1">Variables</div>
+                            <ul class="space-y-2 text-xs">
+                                <li><span class="text-blue-400 font-mono">S(d)</span>: Solar Irradiance at distance d
+                                </li>
+                                <li><span class="text-slate-400 font-mono">R<sub>earth</sub></span>: Earth Radius (~6371
+                                    km)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Albedo Equation -->
+                    <div class="relative has-tooltip inline-block cursor-help w-full">
+                        <div
+                            class="font-mono text-sm bg-slate-800/30 p-3 rounded border border-slate-700/50 text-purple-300 hover:border-purple-400 transition-colors text-center">
+                            A = Σ(A<sub>λ</sub> × w<sub>λ</sub>) / Σw<sub>λ</sub>
+                        </div>
+                        <div class="tooltip text-sm text-slate-300 w-64">
+                            <div class="font-bold text-slate-100 mb-2 border-b border-slate-600 pb-1">Variables</div>
+                            <ul class="space-y-2 text-xs">
+                                <li><span class="text-purple-400 font-mono">A<sub>λ</sub></span>: Albedo of band λ</li>
+                                <li><span class="text-slate-400 font-mono">w<sub>λ</sub></span>: Incident weight (cos θ)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Globe Visualization -->
+            <div class="glass-panel p-6 h-[400px] flex items-center justify-center" id="globe-container">
+                <svg id="globe-viz"></svg>
+            </div>
         </div>
 
         <div class="text-center text-slate-500 text-sm">
@@ -64,20 +154,86 @@
     </div>
 
     <script>
+        // Globe Visualization
+        let globeSvg, projection, path, globeData;
+
+        async function initGlobe() {
+            // Load World Atlas
+            const world = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(response => response.json());
+            globeData = topojson.feature(world, world.objects.countries);
+
+            const container = document.getElementById('globe-container');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            globeSvg = d3.select("#globe-viz")
+                .attr("width", width)
+                .attr("height", height);
+
+            projection = d3.geoOrthographic()
+                .scale(height / 2 - 10)
+                .translate([width / 2, height / 2])
+                .clipAngle(90);
+
+            path = d3.geoPath().projection(projection);
+
+            // Draw Globe
+            globeSvg.append("path")
+                .datum({ type: "Sphere" })
+                .attr("class", "sphere")
+                .attr("d", path)
+                .attr("fill", "#1e293b")
+                .attr("stroke", "#475569");
+
+            // Draw Countries
+            globeSvg.append("g")
+                .selectAll("path")
+                .data(globeData.features)
+                .enter().append("path")
+                .attr("d", path)
+                .attr("fill", "#334155")
+                .attr("stroke", "#64748b")
+                .attr("stroke-width", 0.5);
+        }
+
+        function updateGlobe(centroid) {
+            if (!projection || !centroid) return;
+
+            // Rotate the globe to center on the centroid coordinates
+            d3.transition()
+                .duration(50) // Smooth transition
+                .tween("rotate", () => {
+                    const r = d3.interpolate(projection.rotate(), [-centroid.lon, -centroid.lat]);
+                    return (t) => {
+                        projection.rotate(r(t));
+                        globeSvg.selectAll("path").attr("d", path);
+                    };
+                });
+        }
+
         async function loadData() {
             const response = await fetch('/api/energy');
             const rawData = await response.json();
 
-            // Map data for Chart.js (x: date, y: value)
+            // Map data for Chart.js
             const energyData = rawData.map(d => ({
                 x: d.date,
-                y: d.absorbed_energy
+                y: d.absorbed_energy,
+                centroid: d.centroid_coordinates // Store for hover access
             }));
+
+            // Initialize Globe
+            await initGlobe();
+
+            // Set initial rotation to the last data point
+            if (energyData.length > 0) {
+                updateGlobe(energyData[energyData.length - 1].centroid);
+            }
 
             const ctx = document.getElementById('energyChart').getContext('2d');
 
             // Gradient for the line
-            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300); // Adjusted for shorter height
             gradient.addColorStop(0, 'rgba(56, 189, 248, 0.5)'); // Light Blue
             gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
 
@@ -112,7 +268,17 @@
                             titleColor: '#e2e8f0',
                             bodyColor: '#38bdf8',
                             borderColor: 'rgba(255,255,255,0.1)',
-                            borderWidth: 1
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function (context) {
+                                    // Update globe on hover
+                                    const point = context.raw;
+                                    if (point && point.centroid) {
+                                        updateGlobe(point.centroid);
+                                    }
+                                    return context.formattedValue + ' PW';
+                                }
+                            }
                         },
                         zoom: {
                             zoom: {
